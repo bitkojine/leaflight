@@ -2,9 +2,32 @@
 
 [Open the live marketplace demo](https://bitkojine.github.io/leaflight/)
 
-Leaflight is an independent, AI-assisted portfolio prototype for matching picture-book authors with illustrators. The artwork is AI-generated. The profiles, offers and stories are fictional. Use fictional material only. No email, payment or registration is required.
+**Status as of 14 December 2026 — working prototype, incomplete MVP, unsuitable for production.** Leaflight is an independent, AI-assisted portfolio project. It has no client delivery history. The profiles, offers and stories are fictional. The artwork is AI-generated.
 
-## Try it in a minute
+The strongest demonstration is the handoff between two people. An author publishes a brief, an illustrator applies from a separate session, and both can see the shortlist decision and exchange messages. The server stores that state for a one-hour demo. Choosing **Try a sample project** skips the handoff and creates three fictional offers.
+
+> **Use fictional material only.** Anyone with the invitation can join and read the brief. Losing the session token means losing access. Expiry blocks access but does not immediately delete stored material.
+
+## What works and where it stops
+
+| Area | What you can do today | What is missing |
+| --- | --- | --- |
+| Identity | Use separate temporary author and illustrator sessions with server-enforced permissions | Sign-up, identity verification, editable profiles and account recovery |
+| Discovery | Filter six built-in profiles by style, availability and maximum price. Save favourites in this browser. | A live directory, full price-range filtering and account-synced favourites |
+| Projects | Publish a structured brief and share a link. Browse sample briefs. | Public discovery of user-posted projects and invitations addressed to specific illustrators |
+| Portfolios | Submit one sample with an application. The browser compresses uploaded images. | Multi-image portfolio management, original file storage and evidence of performance at scale |
+| Review and chat | Shortlist or undo, send text and image previews, poll for updates | Email notifications, indefinite history and delivery guarantees |
+| Administration | No admin role or dashboard | Moderation, taxonomy management and activity reporting |
+
+## What was actually tested
+
+Verification on 14 December 2026 for [the code at 8d8fc00](https://github.com/bitkojine/leaflight/tree/8d8fc00903c427ba26c48ecd8aaf81ed9c6b5cda)
+
+* **Passed locally.** Four credentials across two spaces, 120 HTTP checks against in-memory SQLite, and a separate simulated database outage. The count includes repeated requests to exercise limits. It does not represent 120 distinct user journeys.
+* **Checked manually on GitHub Pages.** Three tabs in one Chromium browser used separate session credentials. The author published without example offers. An illustrator applied with built-in art, saw the shortlist decision and sent a text message that the author received. The author reloaded and retained the decision. A second illustrator saw a blank application form and no earlier conversation. A cached redirect interrupted the first invite attempt. The original link worked on recheck.
+* **Written but unexecuted.** The six Playwright cases passed a syntax check only. The live walkthrough did not verify file uploads or image attachments. Separate browser engines, physical mobile devices, concurrent writes, production load and exhaustive failure recovery remain unverified.
+
+## Try it yourself
 
 * **Explore** the gallery by style, availability and maximum price. Save a favourite or open a sample book brief. The six profiles and book ideas are built in.
 * **Compare** three fictional offers with **Try a sample project**. Shortlist one and undo the decision. Sample applicants cannot chat.
@@ -54,9 +77,9 @@ Invalid inputs return 400, invalid sessions 401, forbidden operations 403, unava
 
 The browser accepts JPEG and PNG up to 5 MiB. It draws to a canvas at up to 720 pixels on the longest side and compresses to a JPEG data URL capped at 88,000 characters. The Worker checks size and format and stores the preview in D1. The original stays on the device. This is a bounded demo with lightweight validation.
 
-For large portfolios, use signed direct uploads into private object storage. Validate and decode in an isolated processing job, strip metadata, generate responsive WebP or AVIF derivatives and retain dimensions and object keys in SQL. Serve approved sizes through a CDN with versioned caching, srcset and lazy loading. Authorize private attachments separately.
+**Proposed production design, unimplemented.** For large portfolios, use signed direct uploads into private object storage. Validate and decode in an isolated processing job, strip metadata, generate responsive WebP or AVIF derivatives and retain dimensions and object keys in SQL. Serve approved sizes through a CDN with versioned caching, srcset and lazy loading. Authorize private attachments separately.
 
-Permanent identities, self-service profiles, large multi-image portfolios, public user-posted listings, targeted inbox invitations, account-synced favourites, email delivery, admin moderation, taxonomy management and reporting remain outside this prototype. Production would also need dedicated origin isolation, abuse controls, retention policies, backups and monitoring.
+Production would also need dedicated origin isolation, abuse controls, retention policies, backups and monitoring.
 
 ## Run locally
 
@@ -73,7 +96,7 @@ Open [localhost](http://127.0.0.1:3000/). The [HTTP adapter](scripts/http.mjs) p
 
 * [Access checks](scripts/test.mjs) exercise four credentials in two spaces, application ownership, duplicates, expiry and reversible decisions.
 * [HTTP end-to-end checks](scripts/e2e.mjs) start a temporary loopback server and exercise the Worker through fetch and SQLite. They cover normal flows, preflight, malformed requests, wrong origins, validation, duplicate writes, isolation, inaccessible images, capacity and expiry. A separate injected database failure checks a safe 503 response.
-* [Browser tests](scripts/marketplace.spec.mjs) use Playwright with isolated Chromium contexts and a mobile viewport. They cover the handoff, upload and messaging, invalid invitations, file errors, budget correction and recovery from network and service errors. Leave port 3000 free.
+* [Browser tests](scripts/marketplace.spec.mjs) use Playwright with isolated Chromium contexts and a mobile viewport. They are designed to cover the handoff, upload and messaging, invalid invitations, file errors, budget correction and recovery from network and service errors. Leave port 3000 free.
 
 ```sh
 npm install
@@ -89,4 +112,3 @@ The suites use local data. They do not measure hosted D1 performance, real devic
 2. Deploy the Worker with the compatible schema first. The hosted build supplies the root HTML as a string named `page` with the WebP embedded. A standalone adapter can instead supply `env.preview` and serve the asset separately as the local server does.
 3. Publish main through GitHub Pages. For a fork, update the frontend origin and API host in index.html and the allowed Pages origin in the Worker together.
 4. Verify the canonical URL, invitation in a second session, application, reload, shortlist, message and third-session isolation. If a release fails, restore the compatible UI and Worker versions and retain additive schema changes until a safe migration is ready.
-
