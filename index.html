@@ -1,12 +1,329 @@
 <!doctype html>
-<html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer">
-<title>Leaflight · Picture book studio</title>
-<style>body{background:#f7f6f2;color:#202541;margin:12vh auto;width:min(92%,40rem);font:1.125rem/1.5 system-ui}h1{font:3rem Georgia}a{color:#5343bb}</style>
-<h1>Leaflight</h1>
-<p>Publish a fictional picture book brief, apply from a second browser and review the application. No email required.</p>
-<a href="https://leaflight-handoff.fshfgh.chatgpt.site/">Open the two-browser demo</a>
-<script>location.replace('https://leaflight-handoff.fshfgh.chatgpt.site/')</script>
-</html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leaflight · Picture book illustrators</title>
+<meta name="description" content="Explore a fictional picture book marketplace. Compare portfolios, post an illustrated brief and review applications with separate demo accounts.">
+<meta name="referrer" content="no-referrer"><meta property="og:image" content="https://bitkojine.github.io/leaflight/artwork.webp">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#22213c;--muted:#625f73;--line:#e4e0dc;--paper:#fbfaf7;--lav:#eeeafa;--purple:#5139ba}
+body{margin:0;background:var(--paper);font:1rem/1.5 system-ui,sans-serif;color:var(--ink)}
+button,input,textarea,select{font:inherit;color:inherit}
+button,summary{cursor:pointer}button{border:none;background:none;min-height:44px;font-weight:600;font-size:.93rem;padding:10px 17px;border-radius:28px;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:background .15s,transform .15s}
+button:hover{background:#e8e4f2}button:active{transform:translateY(1px)}button:disabled{opacity:.55;cursor:wait}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #9884ef;outline-offset:3px}
+.primary{color:white;background:var(--purple);padding:13px 22px}.primary:hover{background:#392598}.soft{background:var(--lav);color:#4b329d}.border{background:white;border:1px solid var(--line)}
+header{border-bottom:1px solid var(--line);background:#fffefa}
+.wrap,main,footer,#error{width:min(1190px,91%);margin:auto}
+.row,.bar,.logo,.meta,.tools,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bar{min-height:84px;justify-content:space-between}.logo{letter-spacing:-.06em;font:bold 2.05rem Georgia;gap:7px;padding:0}.logo:hover{background:none}
+nav{gap:4px}nav button[aria-current=true],.tools button[aria-pressed=true]{background:var(--ink);color:white}
+main{min-height:70vh;padding:38px 0 64px}footer{padding:24px 0 42px;border-top:1px solid var(--line);font-size:.875rem;color:var(--muted)}
+.spread{justify-content:space-between}.end{align-items:flex-end}.top{align-items:flex-start}
+h1,h2,h3,p{margin:0;overflow-wrap:anywhere}h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.04;letter-spacing:-.045em}
+h1{font-size:clamp(2.6rem,5vw,4.7rem);margin:10px 0 15px}h1 em{color:var(--purple)}h2{font-size:clamp(1.9rem,3vw,2.7rem);margin-bottom:13px}h3{font-size:1.68rem;margin:10px 0}
+p,small{color:var(--muted)}small,.tiny{font-size:.875rem}p{white-space:pre-line}.lead{font-size:1.1rem;max-width:620px}
+.eyebrow{font-size:.79rem;letter-spacing:.13em;color:var(--purple);font-weight:750;text-transform:uppercase}
+.hero{padding:14px 0 30px}.tools{margin:12px 0 24px;gap:6px}.tools button{padding:9px 15px;min-height:41px;border:1px solid var(--line);font-weight:550}
+.grid,.two,.split,.fields,.port{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}.grid{row-gap:36px}
+.two,.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:minmax(0,.84fr) minmax(0,1.3fr);align-items:start}.fields{gap:14px}.port{gap:10px}
+.art{display:block;position:relative;background-image:url('artwork.webp');background-size:303% auto;background-position:var(--x) var(--y);aspect-ratio:1.25;border-radius:18px;background-color:#e4e1f3;width:100%;overflow:hidden}
+.art.full{aspect-ratio:1}.art img{width:100%;height:100%;position:absolute;inset:0;object-fit:contain;background:#edeae4}
+.tile{position:relative}.tile>button:first-child{width:100%;padding:0;display:block;text-align:left;border-radius:18px;background:none}
+.tile .art{transition:filter .25s,transform .25s}.tile button:hover .art{filter:saturate(1.14);transform:translateY(-3px)}
+.save{position:absolute;right:13px;top:13px;padding:0;width:44px;background:#fffef9f0;border-radius:50%;box-shadow:0 3px 14px #13142b24}
+.save[aria-pressed=true]{color:var(--purple)}.caption{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:14px}
+.caption b{display:block;font:normal 1.65rem Georgia;letter-spacing:-.03em}.caption small{font-weight:450}.tag{display:inline-flex;align-items:center;background:var(--lav);color:#4d378e;padding:5px 11px;font-size:.84rem;font-weight:620;border-radius:22px;gap:5px}.green{background:#dff3e8;color:#206142}
+.panel,.callout{border:1px solid var(--line);padding:25px;border-radius:20px;background:white;min-width:0}.callout{background:#eeeafa;border:0;margin:20px 0}.callout p{color:#4a4461}.gap>*+*{margin-top:16px}.line{padding-top:18px;border-top:1px solid var(--line);margin-top:18px}
+label,legend{display:block;font-size:.91rem;font-weight:650}input,textarea,select{display:block;font-size:1rem;font-weight:400;width:100%;background:#fff;border:1px solid #cfcdd7;border-radius:10px;padding:12px;margin:6px 0 0;min-width:0}
+textarea{min-height:115px;resize:vertical}input[type=checkbox]{height:18px;width:18px;margin:0;accent-color:var(--purple)}
+.search{margin-left:auto;width:min(270px,100%);display:flex;align-items:center;border:1px solid #d5d2da;border-radius:24px;padding:0 14px;gap:8px;background:white}.search input{padding:10px 0;margin:0;border:0;outline:0}.search:focus-within{outline:2px solid #9884ef}
+#notice{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:13px 22px;border-radius:25px;z-index:6;max-width:90%;width:max-content;box-shadow:0 4px 12px #17214518}
+#notice:empty,#error:empty,[hidden]{display:none!important}#error{background:#ffe5e1;padding:12px;color:#8f2823}
+.empty{padding:38px;border:1px dashed #c5c1d4;text-align:center;border-radius:18px;grid-column:1/-1}
+.metrics{display:flex;gap:20px;flex-wrap:wrap;margin:15px 0}.metrics b{display:block;font-size:1.16rem}
+.port button{padding:0;border-radius:11px}.port .art{border-radius:11px}.port [aria-pressed=true]{outline:3px solid var(--purple);outline-offset:2px}
+.chat{max-height:330px;overflow:auto;display:flex;flex-direction:column;gap:12px}.bubble{max-width:88%;padding:12px 16px;border-radius:14px;background:#f2f1ef;align-self:start}.mine{background:var(--lav);align-self:end}.bubble p{color:var(--ink)}
+dialog{background:var(--paper);border:0;border-radius:20px;color:inherit;width:min(560px,94%);padding:25px}dialog::backdrop{background:#14142f88}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{padding:15px 0}.search{margin:0 0 6px;width:100%;order:-1}.tools{gap:7px}.split{grid-template-columns:1fr 1.3fr}}
+@media(max-width:720px){.split,.two{grid-template-columns:minmax(0,1fr)}.bar{gap:12px}.logo{font-size:1.7rem}nav{width:100%;order:3}nav button{flex:1;padding:9px 4px;font-size:.88rem}.panel,.callout{padding:17px}.grid{gap:22px 14px}main{padding-top:22px}.hero{padding-top:3px;padding-bottom:10px}.caption{flex-wrap:wrap;gap:3px}.caption b{font-size:1.38rem}.hero .primary{width:100%}.lead{font-size:1rem}.tools button{font-size:.86rem;padding:7px 11px}.bar .primary{padding:10px 14px}.save{width:39px;min-height:39px;top:8px;right:8px}.art{border-radius:14px}.split>article>.art{aspect-ratio:1.6}.caption .tag{font-size:.77rem}.grid .panel{grid-column:1/-1}.fields{gap:10px}}
+@media(max-width:410px){.grid{grid-template-columns:1fr}.caption{gap:8px}.bar .primary{font-size:.87rem}.tools button{font-size:.85rem}}
+</style></head>
+<body><header><div class="wrap bar"><button class="logo" data-do="explore" aria-label="Leaflight home"><svg width="38" height="36" viewBox="0 0 38 36" aria-hidden="true"><path fill="#5949bd" d="M1 9Q14 10 18 19V35Q2 31 1 9M37 9Q24 10 20 19V35Q36 31 37 9"/><path fill="#ed813d" d="M19 0Q20 7 26 8Q20 9 19 16Q18 9 12 8Q18 7 19 0"/></svg>Leaflight</button><nav aria-label="Main"></nav><div id="action"></div></div></header>
+<div id="error" role="alert"></div><main></main><footer class="row spread"><span>Leaflight · Independent demo with fictional profiles and AI-generated artwork.</span><button data-do="help" class="soft">How it works</button></footer>
+<dialog><div class="row spread"><strong>Leaflight demo</strong><button data-do="close">Close</button></div><div id="modal"></div></dialog><div id="notice" role="status"></div>
+<script>
+
+const $=s=>document.querySelector(s),main=$('main'),dialog=$('dialog')
+const deployed='https://leaflight-handoff.fshfgh.chatgpt.site'
+const onPages=location.origin==='https://bitkojine.github.io'
+const api=onPages?deployed:''
+const root=location.origin+location.pathname
+const people=[
+ ['Mara Vale','Gouache','The Whale Who Carried the Moon','A young lighthouse keeper helps a whale put the moon back into the night sky.','I build night scenes from layers of cobalt. A small touch of gold leads the eye from one page to the next.','Ocean · Bedtime',2400,7],
+ ['Leo Moss','Collage','A Pocket of Quiet','A mouse needs a warm place to sleep. The quietest spot in the forest belongs to a fox.','I cut and layer paper to make animal characters you almost want to touch. My first sketches start with silhouettes.','Forest · Animals',1800,6],
+ ['Pia Neri','Watercolor','The Flower Route','A bicycle courier delivers flowers to a village that has forgotten how to celebrate.','Loose ink lines and sunny washes bring busy streets to life. Look for tiny stories behind the shutters.','Travel · Humor',2100,8],
+ ['Eli North','Print','One More Orbit','An astronaut follows a trail of lost mittens across the rings of a distant planet.','I pair grainy textures with bold shapes to make enormous worlds feel close enough to explore.','Space · Adventure',2600,9],
+ ['Iris Bell','Pencil','When the Blossoms Fell','A rabbit tries to save the last flower of spring for a friend who has never seen it.','I use soft pencil strokes, delicate expressions and generous white space for quieter stories.','Nature · Friendship',1950,5],
+ ['Nico Bay','Print','The Wind Collector','A sailor sets out in a yellow boat to catch the missing breeze for an island kite festival.','I work with a handful of saturated colors and sweeping curves to give water and wind a sense of motion.','Ocean · Adventure',2250,7]
+]
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
+const usd=n=>'$'+n.toLocaleString('en-US')
+const icon=(d,fill='none')=>`<svg width="20" height="20" viewBox="0 0 24 24" fill="${fill}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`
+const heart='M12 21 3 12C-3 5 6-1 12 6 18-1 27 5 21 12Z'
+const btn=(action,label,cls='primary')=>`<button type="button" class="${cls}" data-do="${action}">${label}</button>`
+const art=(i,full=false)=>`<span role="img" aria-label="${people[i][2]}" class="art ${full?'full':''}" style="--x:${[.25,50,99.75][i%3]}%;--y:${i<3?.35:99.65}%"></span>`
+const tag=(s,g=false)=>`<span class="tag ${g?'green':''}">${esc(s)}</span>`
+const head=(k,h,p,cta='')=>`<div class="row spread end hero"><div><div class="eyebrow">${k}</div><h1>${h}</h1><p class="lead">${p}</p></div>${cta}</div>`
+const metrics=(price,weeks)=>`<div class="metrics"><small>Project fee<b>${usd(price)}</b></small><small>Delivery<b>${weeks} weeks</b></small></div>`
+const field=(label,key,value,max,type='text')=>`<label>${label}${type==='long'?`<textarea required name="${key}" maxlength="${max}">${esc(value)}</textarea>`:`<input required name="${key}" type="${type}" value="${esc(value)}" ${type==='number'?`min="1" max="${max}"`:`maxlength="${max}"`}>`}</label>`
+const key='leaflight.session.2',invite=location.hash.slice(1)
+let ceiling=99999,available=false,attachment=null
+const ready=i=>![1,3].includes(i),when=i=>ready(i)?'Available now':'In 4 weeks'
+const due=()=>new Date(Date.now()+90*86400000).toISOString().slice(0,10)
+let token=null,s=null,view='explore',focusId=null,choice=0,mode='All',search='',saved=[],busy=false,reading=false,sample=null,samples={},timer,filter='All'
+const toast=msg=>{clearTimeout(timer);$('#notice').textContent=msg;timer=setTimeout(()=>$('#notice').textContent='',3200)}
+const err=msg=>{$('#error').textContent=msg;if(msg)toast(msg)}
+const popup=body=>{$('#modal').innerHTML=body;if(!dialog.open)dialog.showModal()}
+const isOwner=()=>s?.role==='author'
+const name=a=>a.name||(a.example?people[a.artwork][0]:'Theo '+a.id.slice(0,4))
+const book=()=>s.brief||{title:people[s.book][2],story:people[s.book][3],scope:'12 spreads and cover',budget:2400}
+function header(){
+ $('nav').innerHTML=[['explore','Illustrators'],['books','Book briefs'],['saved','Saved'+(saved.length?' · '+saved.length:'')]].map(([k,l])=>`<button data-do="${k}" aria-current="${view===k}">${l}</button>`).join('')
+ $('#action').innerHTML=s?btn('room',isOwner()?'My project':'My application'):btn('start','Post a brief')
+}
+function browse(){
+ const books=view==='books',fav=view==='saved'
+ main.innerHTML=head('Picture book marketplace',books?'Open a <em>story.</em>':fav?'Your <em>favorites.</em>':'Find your <em>illustrator.</em>',books?'Choose a fictional starting point and make the brief your own.':fav?'A private collection saved in this browser.':'Discover six distinctive styles for your next picture book.',!s?btn('demo','Try a sample project','soft'):btn('room','Return to workspace','soft'))+`<div class="tools">${['All',...new Set(people.map(p=>p[1]))].map(m=>`<button aria-pressed="${mode===m}" data-do="filter:${m}">${m}</button>`).join('')}<label class="search">${icon('M17 17l5 5M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0')}<input type="search" aria-label="Search gallery" value="${esc(search)}" placeholder="Search art, books, themes"></label></div><div class="row" style="margin-bottom:20px"><label class="row"><input type="checkbox" id="available" ${available?'checked':''}>Available now</label><select aria-label="Maximum project price" style="width:auto;margin:0;padding:8px 12px" id="price">${[99999,2000,2250,2500].map(n=>`<option value="${n}" ${n===ceiling?'selected':''}>${n===99999?'Any price':'Up to '+usd(n)}</option>`).join('')}</select><small id="count" aria-live="polite"></small></div><div class="grid" id="gallery"></div>`
+ gallery()
+}
+function gallery(){
+ $('#gallery').innerHTML=people.map((p,i)=>{
+ if(p[6]>ceiling||(available&&!ready(i))||(view==='saved'&&!saved.includes(i))||(mode!=='All'&&mode!==p[1])||!p.join(' ').toLowerCase().includes(search.trim().toLowerCase()))return ''
+ const b=view==='books',on=saved.includes(i)
+ return `<article class="tile"><button data-do="${b?'book':'profile'}:${i}">${art(i)}<span class="caption"><span><b>${p[b?2:0]}</b><small>${b?'Sample brief · '+usd(p[6]):when(i)+' · '+usd(p[6])}</small></span>${tag(p[1])}</span></button><button class="save" aria-pressed="${on}" aria-label="Save ${p[0]}" data-do="save:${i}">${icon(heart,on?'currentColor':'none')}</button></article>`
+ }).join('')||`<div class="empty gap"><h3>${view==='saved'&&!saved.length?'Save artwork with the heart button':'No matches yet'}</h3>${btn('explore','Browse all illustrators','soft')}</div>`
+ $('#count').textContent=document.querySelectorAll('.tile').length+' results'
+}
+function profile(i,brief){
+ const p=people[i]
+ popup(`${art(i,true)}<div class="gap"><h3>${p[2]}</h3><div class="row">${tag(p[1])}<strong>${p[0]}</strong> ${tag(when(i),ready(i))}</div><p>${p[brief?3:4]}</p>${metrics(p[6],p[7])}<div class="row">${s?btn('room','Open workspace'):btn('start:'+i,brief?'Use this brief':'Start a brief in this style')}${btn('save:'+i,saved.includes(i)?'Remove favorite':'Save artist','soft')}</div><small>Fictional artist and sample pricing.</small></div>`)
+}
+function draft(i){
+ choice=i
+ main.innerHTML=head('Author · New project','Shape your <em>brief.</em>','Edit the sample below. Only illustrators with your invitation can join.')+`<div class="split"><article class="gap">${art(i,true)}<div class="row">${tag(people[i][1])} Reference artwork</div><small>Use fictional details only. This space expires in one hour.</small></article><form id="publish" class="panel gap">${draftFields(i)}<label class="row"><input type="checkbox" name="examples" checked> Include three fictional applications for comparison</label><button class="primary">Publish brief</button></form></div>`
+}
+function draftFields(i){
+ const p=people[i]
+ return field('Book title','title',p[2],70)+field('Story and art direction','story',p[3]+' Tell the story through expressive characters and a strong sense of scale.',750,'long')+field('Deliverables','scope','12 spreads and a cover',70)+'<div class="fields">'+field('Reader age','age','4–7 years',30)+field('Art style','style',p[1],35)+field('Min. USD','minimum',p[6]-500,99999,'number')+field('Max. USD','budget',p[6],99999,'number')+'</div>'+field('Deadline','deadline',due(),12,'date')
+}
+const sessionBar=()=>`<div class="row spread"><span class="eyebrow">${isOwner()?'Author · Mina':'Illustrator · '+s.id.slice(0,5)} · Ends ${new Date(s.expires).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</span><div class="row">${btn('refresh','Refresh','soft')}${btn('leave','Leave','')}</div></div>`
+function workspace(){
+ const b=book()
+ main.innerHTML=sessionBar()+`<div class="row spread end hero"><div><h1>${esc(b.title)}</h1><div class="row">${tag((b.minimum>1?usd(b.minimum)+' – ':'')+usd(b.budget),true)}${b.style?tag(b.style)+tag(b.age):''}${b.deadline?tag('Due '+b.deadline):''}<strong>${esc(b.scope)}</strong></div></div>${isOwner()?btn('invite','Invite illustrator'):''}</div><details class="panel" ${!isOwner()?'open':''}><summary><strong>Story and art direction</strong></summary><p class="line">${esc(b.story)}</p></details><div id="work"></div>`
+ if(isOwner())list()
+ else if(s.applications.length)$('#work').innerHTML=`<div class="two line">${appCard(s.applications[0])}<div class="panel" id="messages"></div></div>`
+ else applyForm()
+ if(!isOwner()&&s.applications.length)chat(s.applications[0])
+ loadPictures()
+}
+function list(){
+ const all=s.applications,count=all.filter(a=>a.selected).length,rows=all.filter(a=>filter==='All'||a.selected)
+ $('#work').innerHTML=`<div class="row spread line"><h2>Applications · ${all.length}</h2><div class="tools">${['All','Shortlisted'].map(x=>`<button aria-pressed="${filter===x}" data-do="list:${x}">${x==='All'?x:x+' · '+count}</button>`).join('')}</div></div><div class="grid">${rows.map(appCard).join('')||`<div class="empty gap"><h3>${all.length?'Your shortlist is empty':'Ready for your first illustrator'}</h3>${all.length?btn('list:All','View applications'):btn('invite','Open invite link')}</div>`}</div>`
+ if(all.some(a=>a.example))$('#work').insertAdjacentHTML('beforeend','<p class="line">Sample applications let you compare offers immediately. Invite an illustrator to try private messaging with another account.</p>')
+ loadPictures()
+}
+function appCard(a){
+ const p=people[a.artwork]
+ return `<article class="panel gap">${a.uploaded?`<span class="art" data-photo="${a.id}">Loading sample…</span>`:art(a.artwork)}<div class="row">${tag(a.example?'Example':'Guest')}${a.selected?tag('Shortlisted',true):tag('Submitted')}</div><h3>${esc(name(a))}</h3>${metrics(a.fee||p[6],a.weeks||p[7])}<p>${esc(a.note&&!Number.isInteger(a.note)?a.note:p[4])}</p><div class="row">${isOwner()?btn('pick:'+a.id,a.selected?'Remove from shortlist':'Shortlist',a.selected?'soft':'primary'):''}${!a.example&&isOwner()?btn('chat:'+a.id,'Messages · '+a.thread.length,'border'):''}${btn('expand:'+a.id,'View sample','soft')}</div></article>`
+}
+function applyForm(){
+ choice=s.book;sample=null
+ $('#work').innerHTML=`<div class="split line"><article class="gap">${art(choice,true)}<strong>Reference · ${people[choice][1]}</strong></article><form class="panel gap" id="apply"><h2>Your application</h2><small>Only you and this author can see your submission. Use a fictional name and non-sensitive artwork.</small>${field('Artist name','name','Theo '+s.id.slice(0,4),35)}<strong>Choose a sample or upload yours</strong><div class="port">${people.map((p,i)=>`<button type="button" aria-label="Select ${p[1]} by ${p[0]}" data-do="art:${i}" aria-pressed="${choice===i}">${art(i)}</button>`).join('')}</div><label>Original JPEG or PNG · 5 MB max<input type="file" accept="image/jpeg,image/png" id="file"></label><div id="preview"></div>${field('Your approach','note',people[choice][4],500,'long')}<div class="fields">${field('Fee in USD','fee',book().budget,99999,'number')}${field('Weeks','weeks',6,52,'number')}</div><button class="primary">Send application</button></form></div>`
+}
+
+function chat(a){
+ focusId=a.id;attachment=null
+ $('#messages').innerHTML=`<h3>${isOwner()?esc(name(a)):'Mina · Author'}</h3><small>Private to this application · Fictional details only</small><div class="chat line" aria-live="polite"></div><form class="gap line" id="send">${field('Message','message','',400,'long')}<label>Attach JPEG or PNG · 5 MB max<input type="file" id="attachment" accept="image/jpeg,image/png"></label><div id="attached"></div><button class="primary">Send message</button></form>`
+ showThread(a)
+}
+function showThread(a){
+ const c=$('.chat')
+ c.innerHTML=a.thread.map(m=>`<div class="bubble ${m.by===s.role?'mine':''}"><small>${m.by===s.role?'You':m.by} · ${new Date(m.at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</small><p>${esc(m.body)}</p>${m.image?`<span class="art" data-photo="${a.id}" data-image="${m.image}"></span>`:""}</div>`).join('')||'<p>Ask about the style, timeline or first sketch.</p>'
+ c.scrollTop=c.scrollHeight;loadPictures()
+}
+async function loadPictures(){
+ for(const el of document.querySelectorAll('[data-photo]')){
+  const id=el.dataset.photo
+  try{
+   const key=el.dataset.image||id
+   if(!samples[key])samples[key]=request(el.dataset.image?'attachment':'sample',{id,image:el.dataset.image}).then(r=>r.sample).catch(e=>{delete samples[key];throw e})
+   const image=await samples[key]
+   if(!image?.startsWith('data:image/jpeg;base64,'))throw Error()
+   const img=new Image()
+   img.alt='Submitted portfolio sample';img.src=image;el.replaceChildren(img)
+  }catch{el.textContent='Sample unavailable. Refresh to retry.'}
+ }
+}
+function room(){
+ view='room';header()
+ if(s.book===null)draft(choice)
+ else workspace()
+}
+function render(){
+ header()
+ if(view==='room')room()
+ else browse()
+}
+function leave(){
+ sessionStorage.removeItem(key);location.replace(root)
+}
+function inviteBox(){
+ const url=root+'#'+s.space
+ popup(`<div class="gap"><h2>Bring in an illustrator</h2><p>Keep this author tab open. Copy the invitation into another browser or private window. Each guest gets a separate account.</p><label>Illustrator link<input id="invite" readonly value="${esc(url)}"></label><div class="row">${btn('copy','Copy link')}<a target="_blank" rel="noopener noreferrer" href="${esc(url)}">Open in new tab</a></div><p>Apply in that window. Return here to compare the offers, shortlist an artist and exchange messages. Shared updates appear within a few seconds.</p></div>`)
+}
+async function request(path,data={}){
+ let response
+ try{
+  response=await fetch(api+'/api/'+path,{method:'POST',headers:{'Content-Type':'application/json',...(token?{'X-Leaflight':token}:{})},body:JSON.stringify(data),signal:AbortSignal.timeout(15000)})
+ }catch{throw Error('Connection interrupted. Refresh to check before trying again.')}
+ const result=await response.json().catch(()=>({error:'Unexpected server response. Refresh to check.'}))
+ if(response.status===401){
+  token=null;sessionStorage.removeItem(key);s=null;view='explore';dialog.close();render()
+ }
+ if(!response.ok||result.error)throw Error(result.error||'Unable to complete that action.')
+ return result
+}
+async function sync(force=false){
+ const prev=s,next=await request('state')
+ if(!force&&(prev!==s||busy))return
+ s=next
+ if(force){room();return}
+ if(view!=='room'||!prev||prev.book===null)return
+ if(JSON.stringify(prev.applications)===JSON.stringify(next.applications))return
+ if(isOwner())list()
+ else if(next.applications[0]&&prev.applications[0]?.selected!==next.applications[0].selected){
+  const draft=$('#send textarea')?.value
+  workspace()
+  if(draft)$('#send textarea').value=draft
+ }else if(!prev.applications.length&&next.applications.length)workspace()
+ const a=s.applications.find(x=>x.id===focusId)
+ if(a&&$('.chat'))showThread(a)
+}
+async function account(action){
+ const r=await request(action,action==='join'?{space:invite}:{})
+ token=r.token;sessionStorage.setItem(key,token);history.replaceState(null,'',root)
+}
+async function publish(values){
+ if(!token)await account('create')
+ await request('publish',values)
+ filter='All';await sync(true);toast('Brief published')
+}
+async function handle(cmd){
+ const [action,id]=cmd.split(':'),i=Number(id||0)
+ const a=s?.applications.find(x=>x.id===id)
+ if(action==='close'){dialog.close();return}
+ if(action==='help')return popup('<div class="gap"><h2>Test both sides</h2><p>Choose “Try a sample project” to compare fictional offers immediately, or post a custom brief. Use “Invite illustrator” to open a separate guest session. Apply there, then return to the author tab to shortlist and chat.</p><p>Only the author sees all submissions. Your session lasts up to one hour. Use fictional information and images you own. No payments, contracts or external notifications.</p></div>')
+ if(action==='leave')return popup('<div class="gap"><h2>Leave this session?</h2><p>You’ll lose access to this temporary account. Others can continue until the space expires.</p>'+btn('confirm','Leave account')+'</div>')
+ if(action==='confirm')return leave()
+ if(action==='invite')return inviteBox()
+ if(action==='copy'){
+  try{await navigator.clipboard.writeText($('#invite').value);$('#modal button').textContent='Copied'}catch{$('#invite').select();$('#modal button').textContent='Copy selection manually'}
+  return
+ }
+ if(action==='chat'){popup('<div id="messages"></div>');chat(a);return}
+ if(action==='expand'){popup((a.uploaded?`<span class="art full" data-photo="${id}"></span>`:art(a.artwork,true))+`<h3>${esc(name(a))}</h3>`);loadPictures();return}
+ if(action==='pick'){
+  await request('shortlist',{id,selected:1-a.selected});await sync(true);toast(a.selected?'Removed from shortlist':'Shortlisted');return
+ }
+ if(action==='list'){filter=id;list();return}
+ if(action==='art'){
+  choice=i;sample=null;$('#file').value='';$('#preview').replaceChildren()
+  document.querySelectorAll('.port button').forEach((el,k)=>el.setAttribute('aria-pressed',String(i===k)));return
+ }
+ if(action==='filter'){mode=id;browse();return}
+ if(action==='save'){
+  saved=saved.includes(i)?saved.filter(k=>k!==i):[...saved,i]
+  try{localStorage.setItem('leaflight.favorites',JSON.stringify(saved))}catch{}
+  header();gallery();if(dialog.open)dialog.close();toast(saved.includes(i)?'Saved to favorites':'Removed from favorites');return
+ }
+ if(action==='profile'||action==='book')return profile(i,action==='book')
+ dialog.close()
+ if(action==='join'){await account('join');await sync(true)}
+ else if(action==='refresh'||action==='room'){await sync(true);if(action==='refresh')toast('Up to date')}
+ else if(action==='start'){choice=i;view='draft';header();draft(i)}
+ else if(action==='demo'){
+  await publish({book:0,title:people[0][2],story:people[0][3],scope:'12 spreads + cover',age:'4–7 years',style:'Gouache',minimum:1800,deadline:due(),budget:2400,examples:true})
+ }else{view=action;mode='All';search='';ceiling=99999;available=false;render()}
+ window.scrollTo(0,0)
+}
+async function task(el,work){
+ if(busy)return
+ busy=true;err('');if(el)el.disabled=true
+ try{await work()}catch(e){err(e.message);if(dialog.open){let m=$('#modal .problem');if(!m){m=document.createElement('p');m.className='problem';$('#modal').append(m)}m.textContent=e.message}}
+ finally{busy=false;if(el)el.disabled=false}
+}
+document.addEventListener('click',e=>{
+ const el=e.target.closest('[data-do]')
+ if(el)task(el,()=>handle(el.dataset.do))
+})
+document.addEventListener('input',e=>{if(e.target.type==='search'){search=e.target.value;gallery()}})
+document.addEventListener('change',async e=>{
+ const el=e.target
+ if(el.id==='available'){available=el.checked;gallery();return}
+ if(el.id==='price'){ceiling=Number(el.value);gallery();return}
+ const chatImage=el.id==='attachment'
+ if(!chatImage&&el.id!=='file')return
+ let converted=null
+ if(chatImage)attachment=null;else sample=null
+ const preview=$(chatImage?'#attached':'#preview');preview.replaceChildren()
+ const file=el.files[0];if(!file)return
+ const send=$(chatImage?'#send button.primary':'#apply button.primary');send.disabled=true
+ try{
+  if(!['image/png','image/jpeg'].includes(file.type)||file.size>5242880)throw Error()
+  const img=await createImageBitmap(file)
+  const c=document.createElement('canvas'),scale=Math.min(1,720/Math.max(img.width,img.height))
+  c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale))
+  const ctx=c.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);img.close()
+  for(let q=.85;q>.1;q-=.12){const data=c.toDataURL('image/jpeg',q);if(data.length<=88000){converted=data;break}}
+  if(!converted)throw Error()
+  if(chatImage)attachment=converted;else sample=converted
+  preview.innerHTML=`<span class="art"><img alt="Your portfolio preview" src="${converted}"></span>`
+  if(!chatImage)document.querySelectorAll('.port button').forEach(x=>x.setAttribute('aria-pressed','false'));err('')
+ }catch{el.value='';err('Choose a valid JPEG or PNG under 5 MB. Try a smaller picture.')}
+ finally{send.disabled=false}
+})
+document.addEventListener('submit',e=>{
+ e.preventDefault();const f=e.target,data=Object.fromEntries(new FormData(f))
+ task(e.submitter,async()=>{
+  if(f.id==='publish'){
+   await publish({...data,book:choice,minimum:+data.minimum,budget:+data.budget,examples:!!data.examples});window.scrollTo(0,0)
+   if(!data.examples)inviteBox()
+  }else if(f.id==='apply'){
+   await request('apply',{...data,artwork:choice,fee:+data.fee,weeks:+data.weeks,sample});await sync(true);toast('Application sent');window.scrollTo(0,0)
+  }else if(f.id==='send'){
+   await request('message',{id:focusId,message:data.message,photo:attachment});f.reset();attachment=null;$('#attached').replaceChildren()
+   s=await request('state');showThread(s.applications.find(a=>a.id===focusId));if(isOwner())list()
+  }
+ })
+})
+async function init(){
+ try{saved=JSON.parse(localStorage.getItem('leaflight.favorites')||'[]');if(!Array.isArray(saved))saved=[]}catch{}
+ try{token=sessionStorage.getItem(key);sessionStorage.setItem('leaflight.check','1');sessionStorage.removeItem('leaflight.check')}catch{browse();return err('Enable session storage to use a temporary account.')}
+ header()
+ if(invite){
+  const valid=/^[a-f0-9]{32}$/.test(invite)
+  main.innerHTML=`<div class="split">${art(0)}<div class="panel gap"><h2>${!valid?'Invalid invitation':token?'You already have an account':'Illustrator invitation'}</h2><p>${!valid?'Ask the author for the full link.':token?'Open this invitation in a private window to keep your current account.':'Join as a new illustrator to read the brief and submit one portfolio sample. Your application is visible only to you and the author.'}</p>${valid&&!token?btn('join','Join as illustrator'):''} <a href="${esc(root)}">Return home</a></div></div>`
+  $('#action').innerHTML='';$('nav').innerHTML='';return
+ }
+ if(token){main.innerHTML='<p>Opening your workspace…</p>';try{await sync(true)}catch(e){if(token)main.innerHTML='<h2>Couldn’t open your account</h2>'+btn('refresh','Retry')+btn('leave','Leave session','soft');err(e.message)}}
+ else render()
+}
+init()
+setInterval(async()=>{
+ if(!s||busy||reading||document.hidden||view!=='room'||s.book===null)return
+ reading=true
+ try{await sync();err('')}catch(e){$('#error').textContent=e.message}finally{reading=false}
+},6000)
+
+</script></body></html>
