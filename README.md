@@ -1,24 +1,24 @@
 # Leaflight
 
-A mobile-first portfolio prototype for a picture book marketplace. It explores how an author and an illustrator can move from a book brief to a shortlist in one browser. All characters, projects, writing and inline SVG illustrations were created for this demo.
+An independent picture book marketplace demo. All people, books and artwork are fictional. Use one browser as an author and a fresh private window as an illustrator. No email, account signup, payments or external messages.
+
+## Try it
+
+1. Start as author, pick a book and publish the brief.
+2. Copy the invitation to a different browser or a new private window. Join as an illustrator, choose a portfolio sample and a note, then apply.
+3. Return to the author window. Refresh or wait six seconds, then shortlist the application. Return to the illustrator to see the new status.
+4. Open the invitation in a fresh independent tab to try a second illustrator. Only the owner of the brief sees all applications.
+
+Each space expires after one hour. Keep each tab open. Reloading preserves its temporary account. Closing the tab may lose access. The invitation allows joining as a new illustrator. It never gives access to the author account.
 
 ## Run locally
 
-Open `index.html` in a modern browser. For consistent storage across reloads, run the following command from the folder containing the file and open the local address printed by Python.
+Use Node.js 24. From the repository root run `npm test` and `npm run dev`. Open the local server on port 3000. No dependencies or secret keys are required. The local development adapter uses in-memory SQLite and loses data when stopped.
 
-```sh
-python3 -m http.server 8000 --bind 127.0.0.1
-```
+## Architecture
 
-The single HTML file includes the CSS, JavaScript and artwork. No build, package install, account or API key is required.
+The Worker serves both the interface and the same-origin API. The server issues random per-session credentials and persists only their SHA-256 digests. The browser stores its own session credential in sessionStorage. The server derives roles and ownership from the database on each request. Hosted storage uses a D1 binding named DB with the migration under drizzle. Expired rows become inaccessible, then are cleaned in batches on account creation.
 
-## Try the workflow
+Only preset books, illustrations and notes can be submitted. This prototype has no account recovery, verified identity, uploads, production abuse controls or payment system.
 
-1. As Mina, edit the fictional draft or keep the sample details. Select **Post brief**.
-2. Select **View as illustrator**. As Theo, choose a portfolio piece, edit the note and select **Send application**.
-3. Select **Review as author**, inspect the sample and choose **Shortlist Theo**.
-4. Reload to check the saved shortlist. Choose **Reset demo** to restore the draft.
-
-## Simulation boundaries
-
-The role switcher simulates both sides of a single project. This is an independent demonstration with no client affiliation. There is no authentication, backend, public posting, messaging, payment processing or cross-device sync. Changes use browser local storage when available and otherwise last until refresh. Use fictional details only.
+GitHub Pages serves the entry link. The hosted Worker serves the application. Run the development server to test the application locally instead of opening the entry file.
