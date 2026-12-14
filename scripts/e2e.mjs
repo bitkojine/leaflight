@@ -4,13 +4,18 @@ import worker from '../worker/index.js'
 import {DB} from './db.mjs'
 
 const origin='https://bitkojine.github.io'
-const base='https://example.test/api/'
+import {createDemoServer} from './http.mjs'
+import {once} from 'node:events'
+const server=createDemoServer().listen(0,'127.0.0.1')
+await once(server,'listening')
+server.unref()
+const base='http://127.0.0.1:'+server.address().port+'/api/'
 let checks=0
 async function hit(route,status,token,body={},options={}){
  const headers={origin,'content-type':'application/json'}
  if(token)headers['X-Leaflight']=token
  const req=new Request(base+route,{method:'POST',headers,body:JSON.stringify(body),...options})
- const res=await worker.fetch(req,{DB,preview:readFileSync('index.html','utf8')})
+ const res=await fetch(req)
  assert.equal(res.status,status,route+' should return '+status+' but got '+res.status)
  checks++
  if(status===204)return res.headers
@@ -25,7 +30,7 @@ assert.match(headers.get('access-control-allow-headers'),/X-Leaflight/)
 await hit('create',415,null,{}, {method:'GET',body:undefined})
 await hit('create',415,null,{}, {headers:{'content-type':'text/plain'}})
 await hit('create',403,null,{}, {headers:{origin:'https://example.org','content-type':'application/json'}})
-await hit('create',413,null,{}, {headers:{'content-length':'96001','content-type':'application/json'}})
+await hit('create',413,null,{}, {body:'a'.repeat(96001)})
 await hit('create',400,null,{}, {body:'{'})
 for(const body of [null,1,[],false])await hit('create',400,null,body)
 for(const token of [null,'bad','a'.repeat(64)])await hit('state',401,token)
@@ -91,7 +96,8 @@ DB.prepare('UPDATE members SET expires=0 WHERE space=?').bind(space).run()
 await hit('state',401,a)
 await hit('state',401,owner)
 await hit('join',404,null,{space})
+server.close()
 const down=await worker.fetch(new Request(base+'create',{method:'POST',headers:{'content-type':'application/json'},body:'{}'}),{DB:{prepare(){throw Error('internal')}}})
 assert.equal(down.status,503)
 assert.ok(!(await down.text()).includes('internal'))
-console.log('PASS',checks,'request/response checks plus database outage. No hosted data used.')
+console.log('PASS',checks,'HTTP checks plus database outage. No hosted data used.')
